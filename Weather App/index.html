@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search live weather and 5-day forecasts for cities around the world.">
+
+  <title>WeatherNow | Live Weather App</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="weather-app">
+
+    <header class="header">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-cloud-sun"></i>
+        Weather<span>Now</span>
+      </a>
+
+      <p class="header-text">
+        <i class="fa-solid fa-globe"></i>
+        Global Weather Updates
+      </p>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR WEATHER COMPANION</p>
+      <h1>Weather at a <span>glance.</span></h1>
+      <p class="subtitle">
+        Discover current weather conditions anywhere in the world.
+      </p>
+
+      <form id="searchForm" class="search-form">
+        <i class="fa-solid fa-location-dot"></i>
+
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city (e.g. Karachi, London, Tokyo)"
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit" id="searchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Search
+        </button>
+      </form>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <div id="loader" class="loader" hidden>
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <section id="weatherContent" hidden>
+
+      <div class="current-weather">
+        <div class="current-top">
+          <div>
+            <p class="location-label">
+              <i class="fa-solid fa-location-dot"></i>
+              CURRENT LOCATION
+            </p>
+
+            <h2 id="cityName">Karachi</h2>
+            <p id="currentDate" class="current-date"></p>
+          </div>
+
+          <div class="live-label">
+            <span></span> LIVE WEATHER
+          </div>
+        </div>
+
+        <div class="weather-main">
+          <div class="temperature-area">
+            <h3 id="temperature">--°</h3>
+            <p id="weatherDescription">Weather condition</p>
+            <p id="feelsLike">Feels like --°</p>
+          </div>
+
+          <div class="weather-icon" id="weatherIcon">
+            <i class="fa-solid fa-cloud-sun"></i>
+          </div>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-card">
+            <div class="detail-icon humidity-icon">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <div>
+              <p>Humidity</p>
+              <h4 id="humidity">--%</h4>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon wind-icon">
+              <i class="fa-solid fa-wind"></i>
+            </div>
+            <div>
+              <p>Wind Speed</p>
+              <h4 id="windSpeed">-- m/s</h4>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon pressure-icon">
+              <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <div>
+              <p>Pressure</p>
+              <h4 id="pressure">-- hPa</h4>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon visibility-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <div>
+              <p>Visibility</p>
+              <h4 id="visibility">-- km</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAN AHEAD</p>
+            <h2>5-Day Forecast</h2>
+          </div>
+
+          <span class="forecast-label">
+            <i class="fa-regular fa-calendar"></i>
+            Daily forecast
+          </span>
+        </div>
+
+        <div id="forecastList" class="forecast-list"></div>
+      </section>
+
+    </section>
+
+    <footer>
+      <p>Made with <i class="fa-solid fa-heart"></i> for weather lovers.</p>
+      <span>WeatherNow &copy; <span id="year"></span></span>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

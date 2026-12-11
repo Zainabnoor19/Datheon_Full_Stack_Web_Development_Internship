@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple productivity task manager.">
+  <title>TaskFlow | Productivity Manager</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-check-double"></i></div>
+        <span>Task<span class="brand-highlight">Flow</span></span>
+      </div>
+      <div class="header-label">
+        <i class="fa-regular fa-calendar-check"></i>
+        Stay organized, stay productive
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+        <h1>Make today <span>count.</span></h1>
+        <p class="subtitle">Plan your tasks and get things done, one step at a time.</p>
+      </div>
+      <div class="date-display" id="todayDate"></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-icon total-icon"><i class="fa-solid fa-list-check"></i></div>
+        <div><span>Total Tasks</span><h2 id="totalCount">0</h2></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon active-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div><span>Active</span><h2 id="activeCount">0</h2></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon done-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div><span>Completed</span><h2 id="completedCount">0</h2></div>
+      </div>
+    </section>
+
+    <section class="task-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Add a new task</h2>
+          <p>What would you like to accomplish?</p>
+        </div>
+        <i class="fa-solid fa-pen-to-square heading-icon"></i>
+      </div>
+
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskInput">Task name</label>
+          <input type="text" id="taskInput" placeholder="e.g. Complete JavaScript assignment" required maxlength="100">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput">
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Study" selected>Study</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dueDateInput">Due date</label>
+            <input type="date" id="dueDateInput">
+          </div>
+        </div>
+
+        <button type="submit" class="add-btn" id="submitBtn">
+          <i class="fa-solid fa-plus"></i>
+          Add Task
+        </button>
+        <button type="button" class="cancel-btn" id="cancelEdit" hidden>Cancel Edit</button>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="tasks-heading">
+        <div>
+          <h2>My Tasks</h2>
+          <p>Manage your daily activities</p>
+        </div>
+        <div class="task-count" id="visibleCount">0 tasks</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Active">Active</button>
+          <button class="filter-btn" data-filter="Completed">Completed</button>
+        </div>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="searchInput" placeholder="Search tasks...">
+        </div>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <footer>
+      <p><i class="fa-solid fa-heart"></i> Small steps lead to big achievements.</p>
+      <span>TaskFlow &copy; <span id="year"></span></span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
